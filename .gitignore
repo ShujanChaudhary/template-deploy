@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Environment files
+.env
+
+# OS / editor files
+.DS_Store
+.vscode/
