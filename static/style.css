@@ -1,0 +1,452 @@
+/* ===================================================
+   NEPSE STOCK PREDICTION DASHBOARD
+   Author : Your Name
+=================================================== */
+
+/* ---------- Google Font ---------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ---------- Reset ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ---------- Body ---------- */
+
+body{
+
+    background:#0f172a;
+
+    color:#ffffff;
+
+    min-height:100vh;
+
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:20px;
+
+}
+
+/* ---------- Hero ---------- */
+
+.hero{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    padding:45px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+
+}
+
+.hero h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+.hero p{
+
+    opacity:.9;
+
+    margin-top:10px;
+
+    font-size:18px;
+
+}
+
+/* ---------- Search ---------- */
+
+.search-box{
+
+    background:#1e293b;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+    animation:fadeUp .8s;
+
+}
+
+/* ---------- Input ---------- */
+
+.form-control{
+
+    background:#0f172a;
+
+    border:2px solid #334155;
+
+    color:#fff;
+
+}
+
+.form-control:focus{
+
+    background:#0f172a;
+
+    color:#fff;
+
+    border-color:#3b82f6;
+
+    box-shadow:0 0 15px rgba(59,130,246,.4);
+
+}
+
+/* ---------- Button ---------- */
+
+.btn-primary{
+
+    background:#2563eb;
+
+    border:none;
+
+    transition:.3s;
+
+}
+
+.btn-primary:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+/* ---------- Popular Stocks ---------- */
+
+.source-compare{
+
+    margin-top:8px;
+
+}
+
+.source-card{
+
+    border:2px solid transparent;
+
+}
+
+.source-card.active-source{
+
+    border-color:#22c55e;
+
+    box-shadow:0 15px 35px rgba(34,197,94,.18);
+
+}
+
+.source-card-local.active-source{
+
+    border-color:#fbbf24;
+
+    box-shadow:0 15px 35px rgba(251,191,36,.18);
+
+}
+
+.source-section{
+
+    background:#111827;
+
+    border:1px solid #334155;
+
+    border-radius:16px;
+
+    padding:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+
+}
+
+.source-section-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+    margin-bottom:12px;
+
+}
+
+.source-section-header h5{
+
+    margin:0;
+
+    color:#f8fafc;
+
+}
+
+.source-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    padding:4px 10px;
+
+    border-radius:999px;
+
+    background:#22c55e;
+
+    color:#052e16;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.source-badge.local{
+
+    background:#fbbf24;
+
+    color:#451a03;
+
+}
+
+.stock-list{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+.stock-list span,
+.stock-list a.stock-chip{
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:8px 18px;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:500;
+
+    text-decoration:none;
+
+    display:inline-block;
+
+}
+
+.stock-list span:hover,
+.stock-list a.stock-chip:hover{
+
+    background:#2563eb;
+
+    transform:scale(1.08);
+
+}
+
+/* ---------- Dashboard Cards ---------- */
+
+.dashboard-card{
+
+    background:#1e293b;
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    margin-bottom:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+    transition:.35s;
+
+    animation:fadeUp .7s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 35px rgba(37,99,235,.25);
+
+}
+
+/* ---------- Card Header ---------- */
+
+.card-header{
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    padding:15px;
+
+}
+
+/* ---------- Card Body ---------- */
+
+.card-body{
+
+    background:#1e293b;
+
+    color:white;
+
+}
+
+/* ---------- Graph Containers ---------- */
+
+#candlestick,
+#closingChart,
+#predictionChart,
+#forecastChart{
+
+    width:100%;
+
+    height:500px;
+
+}
+
+/* ---------- Table ---------- */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead{
+
+    background:#2563eb;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+/* ---------- Badges ---------- */
+
+.badge{
+
+    font-size:14px;
+
+    padding:8px 15px;
+
+    border-radius:20px;
+
+}
+
+/* ---------- Progress ---------- */
+
+.progress{
+
+    height:25px;
+
+    background:#334155;
+
+}
+
+.progress-bar{
+
+    background:#22c55e;
+
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:992px){
+
+    .source-compare .col-lg-6{
+
+        width:100%;
+
+        flex:0 0 100%;
+
+        max-width:100%;
+
+    }
+
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+
+    text-align:center;
+
+    padding:30px 15px;
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
